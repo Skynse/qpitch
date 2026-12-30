@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.21)
+
+# Must be set before project(). Without it, macOS builds only support the build
+# machine's own OS version and fail to load on anything older.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
+
 project(QPitch VERSION 2.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
