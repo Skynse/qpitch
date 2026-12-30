@@ -51,6 +51,18 @@ jobs:
       - name: Build
         run: ${{ matrix.build }}
 
+      - name: Check macOS deployment target
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          for binary in build/QPitch_artefacts/Release/{VST3/QPitch.vst3,CLAP/QPitch.clap}/Contents/MacOS/QPitch; do
+            for arch in x86_64 arm64; do
+              minos=$(vtool -arch "$arch" -show-build "$binary" | awk '($1 == "minos" || $1 == "version") && !seen++ { print $2 }')
+              echo "$binary ($arch): minimum macOS $minos"
+              [[ "$minos" == "11.0" ]]
+            done
+          done
+
       - name: Test pitch shifting
         if: runner.os != 'Linux'
         run: ctest --test-dir build -C Release --output-on-failure
