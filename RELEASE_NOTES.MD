@@ -1,3 +1,13 @@
+2.1.1
+
+_____
+
+Fixes QPitch failing to load on older versions of macOS.
+
+The 2.1 Mac build was accidentally made for macOS 26 only, so on older systems it could fail to open (FL Studio reported "There was a problem opening the plugin QPitch for an unknown reason"). Mac builds now target macOS 11 and later, on both Intel and Apple Silicon.
+
+There are no changes to the sound or controls, so there is no need to update on Windows or Linux.
+
 2.1
 
 _____
